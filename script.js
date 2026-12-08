@@ -40,3 +40,68 @@ function stopVideo() {
   video.currentTime = 0;
   video.pause();
 }
+
+// Update Progress & Timestamp
+function updateProgress() {
+  progress.value = (video.currentTime / video.duration) * 100;
+
+  // Get minutes
+  let mins = Math.floor(video.currentTime / 60);
+  if (mins < 10) {
+    mins = "0" + String(mins);
+  }
+
+  // Get seconds
+  let secs = Math.floor(video.currentTime % 60);
+  if (secs < 10) {
+    secs = "0" + String(secs);
+  }
+
+  timestamp.innerHTML = `${mins}:${secs}`;
+}
+
+// Set Video Progress
+function setVideoProgress() {
+  video.currentTime = (+progress.value * video.duration) / 100;
+}
+
+// Update the Progress and Timestamp
+function updateProgress() {
+  console.log("time:", video.currentTime);
+  console.log("duration:", video.duration);
+}
+const percentage = (video.currentTime / video.duration) * 100;
+console.log("percentage:", percentage);
+
+progress.value = percentage;
+
+// Compute the minutes
+let minutes = Math.floor(video.currentTime / 60);
+
+// Prefix with a zero (0) if the minutes are single digit values
+if (minutes < 10) {
+  minutes = "0" + String(minutes);
+}
+
+// Compute the seconds
+let seconds = Math.floor(video.currentTime % 60);
+
+// Prefix with a zero (0) if the seconds are single digit values
+if (seconds < 10) {
+  seconds = "0" + String(seconds);
+}
+
+timestamp.innerHTML = `${minutes}:${seconds}`;
+
+// Set Video Timestamp to Progress
+function setVideoProgress() {
+  // Compute the location of the video based on the progress value
+  const location = (Number(progress.value) * video.duration) / 100;
+
+  // Sync the video's current time to the progress bar's value
+  video.currentTime = location;
+
+  // The line above triggers a `timeupdate` event which will invoke the `updateProgress` function
+}
+
+progress.addEventListener("input", setVideoProgress);
